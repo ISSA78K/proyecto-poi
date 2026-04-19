@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Puntos de Interés</title>
+</head>
+<body>
+    <h1>🌍 Puntos de Interés</h1>
+
+    <button onclick="cargar()">Ver puntos</button>
+
+    <ul id="lista"></ul>
+
+    <script>
+        async function cargar() {
+            let res = await fetch('/puntos');
+            let data = await res.json();
+
+            let lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            data.forEach(p => {
+                let li = document.createElement("li");
+                li.textContent = p[0] + " - " + p[1];
+                lista.appendChild(li);
+            });
+        }
+    </script>
+</body>
+</html>
